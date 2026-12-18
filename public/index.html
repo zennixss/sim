@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131A22">
+<title>Nexxez · Decision Lab · Simulation Demo</title>
+<style>
+:root{--ink:#131A22;--gold:#CD8D2A;--line:#E3E7EB;--tx:#4E5359;--mu:#7A8794;--pale:#F5E7C8;--ok:#2F8F5B;--bad:#B5483B;--bg:#EEF0F3}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,"Segoe UI","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.nav{position:sticky;top:0;z-index:5;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 clamp(16px,3.4vw,48px);background:rgba(255,255,255,.82);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;letter-spacing:-.3px;white-space:nowrap}.brand i{font-style:normal;color:var(--gold)}.brand small{color:var(--mu);font-weight:400;font-size:13px}
+.seg{display:flex;gap:2px;background:var(--line);border-radius:10px;padding:3px}
+.seg button{padding:6px 16px;border-radius:8px;font-size:13px;color:var(--tx);white-space:nowrap}
+.seg button.on{background:#fff;font-weight:600;color:var(--ink);box-shadow:0 1px 3px #0003}
+.pill{display:inline-block;background:var(--pale);color:#7a5513;border-radius:99px;padding:3px 10px;font-size:11px;font-weight:600;white-space:nowrap}
+.pill.bad{background:#F6DCD7;color:#8a2f24}.pill.ok{background:#DCEFE3;color:#1f6b42}
+.wrap{max-width:1360px;margin:0 auto;padding:28px clamp(16px,3.4vw,48px) 28px}
+.eb{font-size:12px;font-weight:700;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(26px,3.4vw,36px);letter-spacing:-1px;margin:6px 0 4px;line-height:1.1}
+.sub{color:var(--tx);margin:0 0 20px;max-width:760px}
+.card{background:#fff;border-radius:18px;box-shadow:0 6px 24px #131a2210;padding:18px 20px}
+.lab{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:1px;margin:0 0 10px}
+.view{display:none}.view.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.gold{color:var(--gold)}.ok{color:var(--ok)}.bad{color:var(--bad)}.mu{color:var(--mu)}
+/* options */
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.opt{text-align:left;position:relative;border:2px solid transparent;transition:.15s;display:block;width:100%}
+.opt:hover{transform:translateY(-2px)}.opt.on{border-color:var(--gold)}
+.opt .L{font-size:34px;font-weight:800;color:var(--gold);line-height:1}
+.opt h3{margin:6px 0 2px;font-size:15px}.opt p{margin:0;color:var(--mu);font-size:12px}
+.opt .tag{position:absolute;top:14px;right:14px;background:var(--ink);color:#fff;font-size:11px;padding:3px 10px;border-radius:99px}
+.grid{display:grid;grid-template-columns:320px minmax(0,1fr) 390px;gap:18px;align-items:start}
+/* sliders */
+.sl{margin:18px 0}.sl .h{display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px}.sl .h b{color:var(--gold);font-size:15px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--p,50%),var(--line) var(--p,50%));outline:0;margin:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0005;cursor:grab}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 6px #0005}
+input[type=range]:disabled{opacity:.35}
+input[type=range]:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+.tog{display:grid;grid-template-columns:1fr 1fr;background:var(--line);border-radius:10px;padding:3px;gap:2px}
+.tog button{padding:8px 4px;border-radius:8px;font-size:12px;color:var(--tx)}.tog button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px #0003}.tog button:disabled{opacity:.4;cursor:default}
+.fixed{font-size:12px;color:var(--mu);margin-top:18px;line-height:1.5}
+/* results */
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
+.k{padding:10px;margin:-10px;border-radius:14px;text-align:left;transition:.15s}.k:hover{background:#F6F7F9}
+.k .n{font-size:clamp(30px,3.3vw,40px);font-weight:800;letter-spacing:-1.5px;line-height:1.05}.k .n small{font-size:14px;color:var(--mu);font-weight:500;letter-spacing:0}
+.k .t{font-weight:600;margin-top:2px}.k .d{font-size:12px;color:var(--mu)}.k .hint{font-size:11px;color:var(--gold);margin-top:2px}
+.bar{display:flex;height:34px;border-radius:9px;overflow:hidden;margin:10px 0 6px;font-size:12px;color:#fff;font-weight:600;background:var(--line)}
+.bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;transition:width .35s}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--tx)}.leg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+/* calc */
+.calc .row{display:flex;justify-content:space-between;gap:12px;padding:9px 8px;margin:0 -8px;border-bottom:1px solid var(--line);font-size:13px;border-radius:8px;transition:background .3s}
+.calc .row>span:first-child{color:var(--tx)}.calc .row em{display:block;font-style:normal;font-size:11px;color:var(--mu);margin-top:2px}
+.calc .row b{white-space:nowrap;text-align:right}.calc .row.tot{font-weight:700;font-size:15px}.calc .row.tot>span:first-child{color:var(--ink)}
+.calc .row.hl{background:var(--pale)}
+.calc .row .no{display:inline-block;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:10px;font-weight:700;text-align:center;line-height:18px;margin-right:6px}
+/* table */
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+td,th{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line)}th{color:var(--mu);font-weight:600;font-size:12px}
+td:first-child{color:var(--tx);font-weight:600}
+.sel{background:#FBF4E4}.crow td{font-weight:700}
+.cmp{margin-top:18px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px}
+.hb{margin:12px 0}.hb .r{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
+.hb .t{height:12px;background:var(--line);border-radius:9px;position:relative;overflow:visible}.hb .t u{position:absolute;inset:0 auto 0 0;border-radius:9px;background:var(--ink);transition:width .35s}
+.hb.sel2 .t u{background:var(--gold)}
+.ceil{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--bad)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.stat .n{font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-1.5px;line-height:1.05}.stat .t{font-weight:600;margin-top:4px}.stat .d{font-size:12px;color:var(--mu)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.price div b{display:block;font-size:26px;letter-spacing:-.5px}.price div span{font-size:12px;color:var(--mu)}
+/* timeline */
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.tl>div{background:#F6F7F9;border-radius:14px;padding:12px 14px}.tl b{font-size:22px;letter-spacing:-.5px;display:block}.tl span{font-size:12px;color:var(--mu)}.tl .m{font-weight:700;color:var(--gold);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.foot{background:var(--ink);color:#fff;margin-top:8px}
+.foot .in{max-width:1360px;margin:0 auto;padding:22px clamp(16px,3.4vw,48px);font-size:clamp(15px,1.5vw,19px);line-height:1.45;display:flex;justify-content:space-between;gap:30px;align-items:center}
+.foot b{color:var(--gold)}.foot .pg{color:var(--mu);font-size:14px;white-space:nowrap}
+.note{font-size:12px;color:var(--mu);margin:14px 0 0}
+.cta{margin-top:14px;display:inline-block;background:var(--ink);color:#fff;border-radius:99px;padding:9px 18px;font-size:13px;font-weight:600}
+@media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}.grid>.calc{grid-column:1/-1}.cmp{grid-template-columns:1fr}.opts,.stats{grid-template-columns:1fr 1fr}.tl{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.grid,.two{grid-template-columns:1fr}.brand small{display:none}.nav .pill{display:none}.seg button{padding:6px 10px}.foot .in{flex-direction:column;align-items:flex-start}.price{grid-template-columns:1fr}}
+@media print{.nav{position:static}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="brand">Nexxez <i>Decision Lab</i> <small>· Simulation Demo</small></div>
+  <nav class="seg" id="tabs" aria-label="Steps">
+    <button data-v="v1" class="on">1 · Situation</button><button data-v="v2">2 · Compare options</button><button data-v="v3">3 · Why C wins</button>
+  </nav>
+  <span class="pill">Simulated case</span>
+</header>
+
+<main class="wrap">
+<!-- ============ 1 SITUATION ============ -->
+<section class="view on" id="v1">
+  <div class="eb">Chapter 3 · Analysis of the Managerial Challenge</div>
+  <h1>The starting point</h1>
+  <p class="sub">Nexxez Ltd. runs a call center for one client, Fastcom. Fastcom wants to cut at least $2.3M a year using AI chatbots. These are the facts every option is built on.</p>
+  <div class="stats">
+    <div class="card stat"><div class="n">200</div><div class="t">Human agents</div><div class="d">$24,000 a year each</div></div>
+    <div class="card stat"><div class="n">100,000</div><div class="t">Contacts a month</div><div class="d">10% of 1M subscribers [SIM]</div></div>
+    <div class="card stat"><div class="n">500</div><div class="t">Contacts per agent</div><div class="d">Monthly workload today · $4.00 each</div></div>
+    <div class="card stat"><div class="n">82%</div><div class="t">CSAT today</div><div class="d">Target 91% · never below 84%</div></div>
+  </div>
+  <div class="two">
+    <div class="card"><div class="lab">Zendesk list prices</div>
+      <div class="price"><div><span>Suite Team</span><b>$55</b><span>per agent a month</span></div><div><span>+ Copilot (Option D)</span><b>+$50</b><span>per agent a month</span></div><div><span>Bot-solved contact</span><b>$1.50</b><span>5 included per agent a month</span></div></div></div>
+    <div class="card"><div class="lab">Assumptions</div>
+      <div class="price"><div><span>Bots handle</span><b class="gold">70%</b><span>of contacts (basic questions)</span></div><div><span>Acceptable success</span><b class="gold">96%</b><span>set by Nexxez management</span></div><div><span>Initial proposal</span><b class="gold">150 / 50</b><span>replace 150, keep 50</span></div></div></div>
+  </div>
+  <div class="card"><div class="lab">Fastcom's rules of the game</div>
+    <div class="chips"><span class="pill">Cut at least $2.3M a year</span><span class="pill">CSAT target 91%, floor 84%</span><span class="pill">Max 18 months</span><span class="pill">Workload ≤ 500 per agent</span><span class="pill">Tell customers when it's a bot (EU AI Act)</span><span class="pill">Fair treatment of every affected employee</span></div>
+    <p class="note" style="margin-top:12px">Costs include only salaries and the Zendesk contract. Exit Plan costs and voice minutes are not included. Staffing model: 200 agents at 11.3 min per contact and 94 work hours a month ≈ 500 contacts each.</p></div>
+  <button class="cta" data-go="v2">Start the simulation →</button>
+</section>
+
+<!-- ============ 2 SIMULATOR ============ -->
+<section class="view" id="v2">
+  <div class="eb">Chapter 4 · Decision Alternatives</div>
+  <h1>What if Nexxez chooses…?</h1>
+  <p class="sub">Tap an option, move the sliders, and watch every number update. Tap any result to see exactly how it was calculated.</p>
+  <div class="opts" id="opts"></div>
+  <div class="grid">
+    <div class="card"><div class="lab">Your decisions</div>
+      <div class="sl"><div class="h"><span>Human agents kept</span><b id="o-agents"></b></div><input type="range" id="agents" min="20" max="200" step="1" aria-label="Human agents kept"></div>
+      <div class="sl"><div class="h"><span>Contacts the bots handle</span><b id="o-share"></b></div><input type="range" id="share" min="0" max="100" step="5" aria-label="Share of contacts handled by bots"></div>
+      <div class="sl"><div class="h"><span>Bot success rate</span><b id="o-succ"></b></div><input type="range" id="succ" min="80" max="100" step="1" aria-label="Bot success rate"></div>
+      <div class="sl"><div class="h"><span>Rollout</span></div><div class="tog" id="roll"><button data-r="0">All at once</button><button data-r="1">3 waves · 18 mo</button></div></div>
+      <button class="cta" id="reset" style="margin-top:2px;background:#E3E7EB;color:var(--ink)">Reset option</button>
+      <div class="fixed">Fixed from the study: 100,000 contacts a month · $24,000 salary · Zendesk $55 per agent + $1.50 per bot-solved contact (5 free per agent).</div>
+    </div>
+
+    <div class="card"><div class="lab" id="rlab">Result</div>
+      <div class="kp" id="kp"></div>
+      <div class="lab" style="margin-top:22px">Where the annual cost goes</div>
+      <div class="bar" id="bar"></div><div class="leg" id="leg"></div>
+      <div class="lab" style="margin-top:22px" id="kpilab">KPI scorecard</div>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="card calc"><div class="lab">How it's calculated</div><div id="calc"></div></div>
+  </div>
+
+  <div class="cmp">
+    <div class="card"><div class="lab">Side by side · all four options</div><div class="tw"><table id="tbl"></table></div></div>
+    <div class="card"><div class="lab">Annual cost vs. Fastcom's target</div><div id="hbars"></div><p class="note" style="margin-top:6px">Red line = $2.50M: the most Nexxez can spend and still save $2.3M.</p></div>
+  </div>
+</section>
+
+<!-- ============ 3 WHY C ============ -->
+<section class="view" id="v3">
+  <div class="eb">Chapter 5 · Recommended Decision</div>
+  <h1>Why Option C is the best choice</h1>
+  <p class="sub">C is the only option that meets all six KPIs. It saves $1.97M a year (41%), which is $0.33M short of Fastcom's target. That gap is the price of a fair, safe rollout.</p>
+  <div class="two">
+    <div class="card"><div class="lab">KPI scoreboard</div><div class="tw"><table id="score"></table></div></div>
+    <div class="card"><div class="lab">Could Nexxez close the $0.33M gap?</div><div id="gap"></div></div>
+  </div>
+  <div class="card"><div class="lab">18-month phased plan for Option C</div><div class="tl" id="tl"></div>
+    <p class="note">Full savings are reached after Wave 3. In the study, savings are counted over 12 months instead of 18 for simplicity.</p></div>
+</section>
+</main>
+
+<footer class="foot"><div class="in"><div id="take"></div><div class="pg" id="pg">Slide 10</div></div></footer>
+
+<script>
+(function(){
+'use strict';
+var CONTACTS=100000,SALARY=24000,SEAT=55,COPILOT=50,FEE=1.5,FREE=5,CAP=500,BASE=200;
+var BASECOST=BASE*SALARY,TARGET=2300000,CPC_TARGET=3.40;
+var OPTS={
+ A:{name:'200 Agents, No Chatbot',sub:'Status quo',agents:200,bot:false,cop:false,ph:false},
+ B:{name:'Bots Plus 50 Agents',sub:"Fastcom's initial proposal",agents:50,bot:true,cop:false,ph:false},
+ C:{name:'Bots Plus 66 Agents, in phases',sub:'18 months · 3 waves',agents:66,bot:true,cop:false,ph:true},
+ D:{name:'200 Agents Plus Zendesk Copilot',sub:'Keep everyone, add AI help',agents:200,bot:false,cop:true,ph:false}
+};
+var S={opt:'C',agents:66,share:70,succ:96,ph:true};
+
+function $(i){return document.getElementById(i)}
+function M(x){return (x<0?'\u2212':'')+'$'+(Math.abs(x)/1e6).toFixed(2)+'M'}
+function D(x){return '$'+Math.round(Math.abs(x)).toLocaleString('en-US')}
+function N(x){return Math.round(x).toLocaleString('en-US')}
+function P(x){return Math.round(x*100)+'%'}
+
+function calc(o){
+  var share=o.share/100,succ=o.succ/100;
+  var solved=o.bot?CONTACTS*share*succ:0;
+  var human=CONTACTS-solved;
+  var needed=Math.ceil(human/CAP-1e-9);
+  var per=human/o.agents;
+  var pay=o.agents*SALARY;
+  var seats=(o.bot||o.cop)?o.agents*SEAT*12:0;
+  var cop=o.cop?o.agents*COPILOT*12:0;
+  var free=o.bot?o.agents*FREE:0;
+  var billed=o.bot?Math.max(0,solved-free):0;
+  var fees=billed*FEE*12;
+  var cost=pay+seats+cop+fees;
+  var save=BASECOST-cost;
+  var cpc=cost/(CONTACTS*12);
+  var jobs=BASE-o.agents;
+  var k={
+    csat:o.cop||(o.bot&&per<=CAP),
+    bot:o.bot&&o.succ>=96,
+    cpc:cpc<=CPC_TARGET+1e-9,
+    load:per<=CAP+0.5,
+    fair:jobs<=0||(o.ph&&per<=CAP+0.5),
+    ai:true
+  };
+  var met=0;for(var x in k)if(k[x])met++;
+  return {o:o,solved:solved,human:human,needed:needed,per:per,pay:pay,seats:seats,cop:cop,free:free,billed:billed,fees:fees,cost:cost,save:save,cpc:cpc,jobs:jobs,k:k,met:met};
+}
+function preset(key){var p=OPTS[key];return calc({agents:p.agents,bot:p.bot,cop:p.cop,ph:p.ph,share:S.share,succ:S.succ})}
+function cur(){var p=OPTS[S.opt];return calc({agents:S.agents,bot:p.bot,cop:p.cop,ph:S.ph,share:S.share,succ:S.succ})}
+
+var KPIS=[
+ ['csat','Customer satisfaction','91% target, never below 84%'],
+ ['bot','Bot success rate','96% or more'],
+ ['cpc','Cost per contact','$3.40 or lower (15% less)'],
+ ['load','Agent workload','500 or fewer contacts a month'],
+ ['fair','Fair transition','Every affected agent gets an offer'],
+ ['ai','AI transparency','Bot chats disclosed + human option']
+];
+
+/* ---------- render simulator ---------- */
+function setP(el){el.style.setProperty('--p',((el.value-el.min)/(el.max-el.min)*100)+'%')}
+function renderOpts(){
+  var h='';
+  ['A','B','C','D'].forEach(function(k){var p=OPTS[k];
+    h+='<button class="card opt'+(S.opt===k?' on':'')+'" data-o="'+k+'">'+(k==='C'?'<span class="tag">Best</span>':'')+'<div class="L">'+k+'</div><h3>'+p.name+'</h3><p>'+p.sub+'</p></button>'});
+  $('opts').innerHTML=h;
+}
+function render(){
+  var p=OPTS[S.opt],r=cur();
+  renderOpts();
+  $('agents').value=S.agents;$('share').value=S.share;$('succ').value=S.succ;
+  ['agents','share','succ'].forEach(function(i){setP($(i))});
+  $('o-agents').textContent=S.agents;$('o-share').textContent=p.bot?S.share+'%':'No bot';$('o-succ').textContent=p.bot?S.succ+'%':'No bot';
+  $('agents').disabled=false;$('share').disabled=!p.bot;$('succ').disabled=!p.bot;
+  var tb=$('roll').children;tb[0].classList.toggle('on',!S.ph);tb[1].classList.toggle('on',S.ph);
+  tb[0].disabled=tb[1].disabled=!p.bot||r.jobs<=0;
+  var custom=S.agents!==p.agents||(p.bot&&(S.share!==70||S.succ!==96))||S.ph!==p.ph;
+  $('rlab').textContent='Result for option '+S.opt+(custom?' (your changes)':'');
+
+  var over=r.per>CAP+0.5;
+  var kp='';
+  kp+=kpi('step4',N(r.per),' / 500','Contacts per agent',over?'<span class="bad">Over the limit ('+(r.per>CAP?'+'+Math.round((r.per/CAP-1)*100)+'%':'')+')</span>':'<span class="ok">Within the workload target</span>');
+  kp+=kpi('step8',M(r.cost),'','Annual cost','vs '+M(BASECOST)+' today');
+  var sv=r.save,gap=TARGET-sv;
+  kp+=kpi('step9',M(sv),'','Saving \u00b7 '+Math.round(sv/BASECOST*100)+'%',sv<0?'<span class="bad">Costs more than today</span>':(gap>0?'<span class="bad">'+M(gap)+' short of Fastcom\u2019s $2.3M</span>':'<span class="ok">Meets Fastcom\u2019s $2.3M</span>'),true);
+  kp+=kpi('step3',N(r.jobs),'','Jobs affected',r.jobs===0?'<span class="ok">Everyone keeps their job</span>':(S.ph?'<span class="ok">Agreed exits, all offered an Exit Plan</span>':'<span class="bad">Collective dismissal, legal risk</span>'));
+  $('kp').innerHTML=kp;
+
+  var tot=r.cost,seg=[['Salaries',r.pay,'#131A22'],['Bot-solved contacts',r.fees,'#CD8D2A'],['Zendesk seats'+(r.cop?' + Copilot':''),r.seats+r.cop,'#7A8794']];
+  var b='',l='';
+  seg.forEach(function(s){var w=s[1]/tot*100;if(s[1]>0){b+='<div style="width:'+w+'%;background:'+s[2]+'">'+(w>22?s[0]+' '+M(s[1]):'')+'</div>'}
+    l+='<span><i style="background:'+s[2]+'"></i>'+s[0]+' '+M(s[1])+'</span>'});
+  $('bar').innerHTML=b;$('leg').innerHTML=l;
+
+  $('kpilab').textContent='KPI scorecard ('+r.met+' of 6 met)';
+  var c='';KPIS.forEach(function(k){c+='<span class="pill '+(r.k[k[0]]?'ok':'bad')+'" title="'+k[2]+'">'+k[1]+' '+(r.k[k[0]]?'\u2713':'\u2717')+'</span>'});
+  c+='<span class="pill '+(gap<=0?'ok':'bad')+'">Fastcom $2.3M saving '+(gap<=0?'\u2713':'\u2717 ('+M(-gap)+')')+'</span>';
+  $('chips').innerHTML=c;
+
+  /* calc steps */
+  var st=[];
+  function row(id,n,t,f,v,cls){st.push('<div class="row '+(cls||'')+'" id="'+id+'"><span>'+(n?'<i class="no">'+n+'</i>':'')+t+'<em>'+f+'</em></span><b>'+v+'</b></div>')}
+  if(p.bot){
+    row('step1',1,'Bot-solved contacts',N(CONTACTS)+' \u00d7 '+S.share+'% \u00d7 '+S.succ+'%',N(r.solved)+' / mo');
+  }else row('step1',1,'Bot-solved contacts','No chatbot in this option','0');
+  row('step2',2,'Left for humans',N(CONTACTS)+' \u2212 '+N(r.solved),N(r.human)+' / mo');
+  row('step3',3,'Agents needed (max 500 each)',N(r.human)+' \u00f7 500 = '+(r.human/CAP).toFixed(1)+', round up',N(r.needed)+' agents');
+  row('step4',4,'Contacts per agent',N(r.human)+' \u00f7 '+S.agents+' agents',N(r.per));
+  row('step5',5,'Salaries',S.agents+' \u00d7 $24,000',D(r.pay));
+  row('step6',6,'Zendesk seats'+(r.cop?' + Copilot':''),(p.bot||p.cop)?S.agents+' \u00d7 $'+(SEAT+(r.cop?COPILOT:0))+' \u00d7 12':'No Zendesk contract',D(r.seats+r.cop));
+  row('step7',7,'Bot fees',p.bot?'('+N(r.solved)+' \u2212 '+N(r.free)+' free) \u00d7 $1.50 \u00d7 12':'No bot-solved contacts',D(r.fees));
+  row('step8',8,'Annual cost','5 + 6 + 7',D(r.cost),'tot');
+  row('step9',9,'Saving vs. today',D(BASECOST)+' \u2212 '+D(r.cost)+' = '+M(r.save)+' ('+Math.round(r.save/BASECOST*100)+'%)',M(r.save),'tot');
+  row('step10',10,'Cost per contact',D(r.cost)+' \u00f7 '+N(CONTACTS*12)+' contacts',  '$'+r.cpc.toFixed(2)+(r.cpc<=CPC_TARGET?' \u2713':' (target $3.40)'));
+  $('calc').innerHTML=st.join('');
+
+  /* table */
+  var rs={};['A','B','C','D'].forEach(function(k){rs[k]=preset(k)});
+  function td(k,html){return '<td class="'+(S.opt===k?'sel':'')+'">'+html+'</td>'}
+  var t='<tr><th></th>';['A','B','C','D'].forEach(function(k){t+='<th class="'+(S.opt===k?'sel':'')+'">'+k+' \u00b7 '+['No chatbot','50 agents','66 agents','Copilot'][['A','B','C','D'].indexOf(k)]+'</th>'});t+='</tr>';
+  function line(lab,fn,cls){t+='<tr class="'+(cls||'')+'"><td>'+lab+'</td>';['A','B','C','D'].forEach(function(k){t+=td(k,fn(rs[k],k))});t+='</tr>'}
+  line('Contacts per agent',function(x){return (x.per>CAP+0.5?'<span class="bad">':'<span>')+N(x.per)+(x.per>CAP+0.5?' (+'+Math.round((x.per/CAP-1)*100)+'%)':'')+'</span>'});
+  line('Annual cost',function(x){return M(x.cost)});
+  line('Saving vs. today',function(x){return (x.save<0?'<span class="bad">':'<span>')+M(x.save)+(x.save>0?' ('+Math.round(x.save/BASECOST*100)+'%)':'')+'</span>'});
+  line('Cost per contact',function(x){return '$'+x.cpc.toFixed(2)});
+  line('Jobs affected',function(x,k){return x.jobs===0?'0':(OPTS[k].ph?N(x.jobs)+' agreed exits':'<span class="bad">'+N(x.jobs)+' (legal risk)</span>')});
+  line('KPIs met',function(x){return x.met+' of 6'+(x.met===6?' <span class="ok">\u2713</span>':'')},'crow');
+  $('tbl').innerHTML=t;
+
+  var hb='',max=Math.max(5.2e6,rs.A.cost,rs.D.cost);
+  ['A','B','C','D'].forEach(function(k){var x=rs[k];hb+='<div class="hb '+(S.opt===k?'sel2':'')+'"><div class="r"><span><b>'+k+'</b> \u00b7 '+['No chatbot','50 agents','66 agents','Copilot'][['A','B','C','D'].indexOf(k)]+'</span><b>'+M(x.cost)+'</b></div><div class="t"><u style="width:'+(x.cost/max*100)+'%"></u><span class="ceil" style="left:'+((BASECOST-TARGET)/max*100)+'%"></span></div></div>'});
+  $('hbars').innerHTML=hb;
+
+  /* takeaway */
+  var tk={
+   A:'<b>A</b> protects every job but saves nothing: cost per contact stays $4.00, far from the $3.40 target. Not competitive.',
+   B:'<b>B</b> saves the most ('+M(rs.B.save)+') but 50 agents face '+N(rs.B.per)+' contacts each (+31%) and 150 jobs go at once: overload and legal risk.',
+   C:'<b>C</b> keeps workload at '+N(rs.C.per)+' and meets all six KPIs. Saves '+M(rs.C.save)+' (41%), '+M(TARGET-rs.C.save)+' short of Fastcom\u2019s target.',
+   D:'<b>D</b> keeps all jobs but costs '+M(-rs.D.save)+' more than today. Fastcom will not approve it.'
+  };
+  var msg=tk[S.opt];
+  if(custom)msg='<b>Your scenario:</b> '+(over?'agents are overloaded ('+N(r.per)+' contacts each). ':'workload is OK ('+N(r.per)+' each). ')+'Saving '+M(r.save)+', '+r.met+' of 6 KPIs met.';
+  $('take').innerHTML=msg;
+}
+function kpi(step,n,small,t,d,hint){
+  return '<button class="k" data-step="'+step+'"><div class="n'+(hint?' gold':'')+'">'+n+(small?' <small>'+small+'</small>':'')+'</div><div class="t">'+t+'</div><div class="d">'+d+'</div><div class="hint">See how \u2192</div></button>';
+}
+
+/* ---------- view 3 ---------- */
+function renderWhy(){
+  var rs={};['A','B','C','D'].forEach(function(k){rs[k]=preset(k)});
+  var t='<tr><th></th>';['A','B','C','D'].forEach(function(k){t+='<th class="'+(k==='C'?'sel':'')+'">'+k+'</th>'});t+='</tr>';
+  KPIS.forEach(function(kp){t+='<tr><td>'+kp[1]+'</td>';['A','B','C','D'].forEach(function(k){t+='<td class="'+(k==='C'?'sel':'')+'">'+(rs[k].k[kp[0]]?'<span class="ok">\u2713</span>':'<span class="bad">\u2717</span>')+'</td>'});t+='</tr>'});
+  t+='<tr class="crow"><td>KPIs met</td>';['A','B','C','D'].forEach(function(k){t+='<td class="'+(k==='C'?'sel':'')+'">'+rs[k].met+' of 6</td>'});t+='</tr>';
+  t+='<tr><td>Saving</td>';['A','B','C','D'].forEach(function(k){t+='<td class="'+(k==='C'?'sel':'')+'">'+M(rs[k].save)+'</td>'});t+='</tr>';
+  $('score').innerHTML=t;
+
+  var a;for(a=200;a>=20;a--){var x=calc({agents:a,bot:true,cop:false,ph:true,share:70,succ:96});if(x.save>=TARGET)break}
+  var xa=calc({agents:a,bot:true,cop:false,ph:true,share:70,succ:96});
+  var c=rs.C;
+  $('gap').innerHTML='<p style="margin:0 0 10px">Fastcom wants <b>$2.3M</b>. Option C delivers <b>'+M(c.save)+'</b>, a gap of <b class="bad">'+M(TARGET-c.save)+'</b>.</p>'+
+   '<p style="margin:0 0 10px">To hit $2.3M you could keep at most <b>'+a+' agents</b>. Each would then handle <b class="bad">'+N(xa.per)+'</b> contacts a month (+'+Math.round((xa.per/CAP-1)*100)+'% over the limit), which puts CSAT at risk.</p>'+
+   '<p style="margin:0"><b>The trade:</b> give up '+M(TARGET-c.save)+' a year to keep service quality, treat 134 people fairly, and lower legal risk.</p>';
+
+  var waves=[['Months 1\u20133','Prepare',200,'Set up Zendesk, announce the plan, train bots'],['Months 3\u20136','Wave 1 \u00b7 40 roles',160,'Launch bots, track CSAT'],['Months 6\u201312','Wave 2 \u00b7 44 roles',116,'Retained agents coach the bots'],['Months 12\u201318','Wave 3 \u00b7 50 roles',66,'Final report, set future KPIs']];
+  var h='';waves.forEach(function(w,i){var x=calc({agents:w[2],bot:i>0,cop:false,ph:true,share:70,succ:96});
+    var show='<b>'+w[2]+' agents</b><span>'+(200-w[2])+' roles changed so far'+(i===3?' \u00b7 saves '+M(x.save)+' a year':'')+'</span>';
+    h+='<div><div class="m">'+w[0]+'</div><div style="font-weight:600;margin:2px 0 6px">'+w[1]+'</div>'+show+'<div class="note" style="margin-top:6px">'+w[3]+'</div></div>'});
+  $('tl').innerHTML=h;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-v],[data-go],[data-o],[data-step],[data-r]');if(!t)return;
+  if(t.dataset.v||t.dataset.go)return go(t.dataset.v||t.dataset.go);
+  if(t.dataset.o){var p=OPTS[t.dataset.o];S.opt=t.dataset.o;S.agents=p.agents;S.ph=p.ph;S.share=70;S.succ=96;return render()}
+  if(t.dataset.r!==undefined){S.ph=t.dataset.r==='1';return render()}
+  if(t.dataset.step){var el=$(t.dataset.step);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});
+    var rows=document.querySelectorAll('.calc .row.hl');for(var i=0;i<rows.length;i++)rows[i].classList.remove('hl');
+    el.classList.add('hl');setTimeout(function(){el.classList.remove('hl')},2200)}}
+});
+$('agents').addEventListener('input',function(){S.agents=+this.value;render()});
+$('share').addEventListener('input',function(){S.share=+this.value;render()});
+$('succ').addEventListener('input',function(){S.succ=+this.value;render()});
+$('reset').addEventListener('click',function(){var p=OPTS[S.opt];S.agents=p.agents;S.ph=p.ph;S.share=70;S.succ=96;render()});
+function go(v){
+  document.querySelectorAll('.view').forEach(function(s){s.classList.toggle('on',s.id===v)});
+  document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+  $('pg').textContent='Slide 10 \u00b7 '+({v1:'1 of 3',v2:'2 of 3',v3:'3 of 3'})[v];
+  if(v==='v3'){renderWhy();$('take').innerHTML='<b>Bottom line:</b> cost cutting and ethics can coexist when the rollout is phased, measured and fair. The $0.33M gap to Fastcom\u2019s target is the price.'}
+  else if(v==='v1')$('take').innerHTML='<b>Key takeaway:</b> even if bots solve 96% of the 70% they handle, 50 agents would each face 656 contacts a month, 31% above today. To keep workload, 66 agents are needed.';
+  else render();
+  window.scrollTo({top:0,behavior:'smooth'});
+  try{history.replaceState(null,'','#'+v)}catch(_){}
+}
+render();
+var h=location.hash.slice(1);go(['v1','v2','v3'].indexOf(h)>=0?h:'v1');
+window.addEventListener('hashchange',function(){var h=location.hash.slice(1);if(['v1','v2','v3'].indexOf(h)>=0&&!document.getElementById(h).classList.contains('on'))go(h)});
+window.__nx={calc:calc,preset:preset};
+})();
+</script>
+</body>
+</html>
