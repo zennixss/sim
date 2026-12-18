@@ -107,7 +107,7 @@ td:first-child{color:var(--tx);font-weight:600}
     <div class="card stat"><div class="n">200</div><div class="t">Human agents</div><div class="d">$24,000 a year each</div></div>
     <div class="card stat"><div class="n">100,000</div><div class="t">Contacts a month</div><div class="d">10% of 1M subscribers [SIM]</div></div>
     <div class="card stat"><div class="n">500</div><div class="t">Contacts per agent</div><div class="d">Monthly workload today · $4.00 each</div></div>
-    <div class="card stat"><div class="n">82%</div><div class="t">CSAT today</div><div class="d">Target 91% · never below 84%</div></div>
+    <div class="card stat"><div class="n">82%</div><div class="t">CSAT today</div><div class="d">Target 91% · below 84% not acceptable</div></div>
   </div>
   <div class="two">
     <div class="card"><div class="lab">Zendesk list prices</div>
@@ -116,8 +116,10 @@ td:first-child{color:var(--tx);font-weight:600}
       <div class="price"><div><span>Bots handle</span><b class="gold">70%</b><span>of contacts (basic questions)</span></div><div><span>Acceptable success</span><b class="gold">96%</b><span>set by Nexxez management</span></div><div><span>Initial proposal</span><b class="gold">150 / 50</b><span>replace 150, keep 50</span></div></div></div>
   </div>
   <div class="card"><div class="lab">Fastcom's rules of the game</div>
-    <div class="chips"><span class="pill">Cut at least $2.3M a year</span><span class="pill">CSAT target 91%, floor 84%</span><span class="pill">Max 18 months</span><span class="pill">Workload ≤ 500 per agent</span><span class="pill">Tell customers when it's a bot (EU AI Act)</span><span class="pill">Fair treatment of every affected employee</span></div>
-    <p class="note" style="margin-top:12px">Costs include only salaries and the Zendesk contract. Exit Plan costs and voice minutes are not included. Staffing model: 200 agents at 11.3 min per contact and 94 work hours a month ≈ 500 contacts each.</p></div>
+    <div class="chips"><span class="pill">Cut at least $2.3M a year</span><span class="pill">CSAT target 91%, below 84% not acceptable</span><span class="pill">Max 12 months</span><span class="pill">Workload ≤ 500 per agent</span><span class="pill">Tell customers when it's a bot (EU AI Act)</span><span class="pill">Fair treatment of every affected employee</span></div>
+    <p class="note" style="margin-top:12px">To simplify the study, costs include only salaries and the Zendesk contract value. AI savings can fund the Exit Plan (exit package, rehiring, severance). Staffing model: 200 agents at 11.3 min per contact and 94 work hours a month ≈ 500 contacts each.</p></div>
+  <div class="card" style="margin-top:14px;border-left:5px solid var(--gold)"><div class="lab">Key takeaway</div>
+    <p style="margin:0">Even if bots solve 96% of the 70% of contacts they handle, 50 agents would each be overloaded: <b>656 contacts a month, 31% above today</b>. This puts the CSAT target at risk. To keep the workload at 500, <b>66 agents are needed instead of 50</b>.</p></div>
   <button class="cta" data-go="v2">Start the simulation →</button>
 </section>
 
@@ -132,7 +134,7 @@ td:first-child{color:var(--tx);font-weight:600}
       <div class="sl"><div class="h"><span>Human agents kept</span><b id="o-agents"></b></div><input type="range" id="agents" min="20" max="200" step="1" aria-label="Human agents kept"></div>
       <div class="sl"><div class="h"><span>Contacts the bots handle</span><b id="o-share"></b></div><input type="range" id="share" min="0" max="100" step="5" aria-label="Share of contacts handled by bots"></div>
       <div class="sl"><div class="h"><span>Bot success rate</span><b id="o-succ"></b></div><input type="range" id="succ" min="80" max="100" step="1" aria-label="Bot success rate"></div>
-      <div class="sl"><div class="h"><span>Rollout</span></div><div class="tog" id="roll"><button data-r="0">All at once</button><button data-r="1">3 waves · 18 mo</button></div></div>
+      <div class="sl"><div class="h"><span>Rollout</span></div><div class="tog" id="roll"><button data-r="0">All at once</button><button data-r="1">3 waves · 12 mo</button></div></div>
       <button class="cta" id="reset" style="margin-top:2px;background:#E3E7EB;color:var(--ink)">Reset option</button>
       <div class="fixed">Fixed from the study: 100,000 contacts a month · $24,000 salary · Zendesk $55 per agent + $1.50 per bot-solved contact (5 free per agent).</div>
     </div>
@@ -149,7 +151,7 @@ td:first-child{color:var(--tx);font-weight:600}
   </div>
 
   <div class="cmp">
-    <div class="card"><div class="lab">Side by side · all four options</div><div class="tw"><table id="tbl"></table></div></div>
+    <div class="card"><div class="lab">Side by side · all four options</div><div class="tw"><table id="tbl"></table></div><p class="note">* Maintain legal compliance: obtain legal advice and complete required procedures before implementation; engage employee representatives for transparency and constructive dialogue.</p></div>
     <div class="card"><div class="lab">Annual cost vs. Fastcom's target</div><div id="hbars"></div><p class="note" style="margin-top:6px">Red line = $2.50M: the most Nexxez can spend and still save $2.3M.</p></div>
   </div>
 </section>
@@ -163,8 +165,15 @@ td:first-child{color:var(--tx);font-weight:600}
     <div class="card"><div class="lab">KPI scoreboard</div><div class="tw"><table id="score"></table></div></div>
     <div class="card"><div class="lab">Could Nexxez close the $0.33M gap?</div><div id="gap"></div></div>
   </div>
-  <div class="card"><div class="lab">18-month phased plan for Option C</div><div class="tl" id="tl"></div>
-    <p class="note">Full savings are reached after Wave 3. In the study, savings are counted over 12 months instead of 18 for simplicity.</p></div>
+  <div class="card"><div class="lab">12-month phased plan for Option C</div><div class="tl" id="tl"></div>
+    <p class="note">Full savings are reached after Wave 3, at month 12.</p></div>
+  <div class="card" style="margin-top:14px;border-left:5px solid var(--gold)"><div class="lab">Recommendation to Fastcom</div>
+    <p style="margin:0">Seek a <b>conditional agreement</b> with Fastcom: Option C falls slightly short of the target savings, but it has the strategic value of being ethical and responsible.</p></div>
+  <div class="card" style="margin-top:14px"><div class="lab">Risk management: what could go wrong, and how will Nexxez respond?</div>
+    <div id="rm" style="max-width:520px;margin-bottom:16px"></div><div class="tw"><table id="rtab" style="min-width:760px"></table></div>
+    <p class="note"><b>The greatest risk is not the technology,</b> but cutting people before the chatbot is proven.</p></div>
+  <div class="card" style="margin-top:14px"><div class="lab">Managerial reflection: what did this decision teach?</div>
+    <div class="two" style="margin-bottom:0" id="refl"></div></div>
 </section>
 </main>
 
@@ -178,7 +187,7 @@ var BASECOST=BASE*SALARY,TARGET=2300000,CPC_TARGET=3.40;
 var OPTS={
  A:{name:'200 Agents, No Chatbot',sub:'Status quo',agents:200,bot:false,cop:false,ph:false},
  B:{name:'Bots Plus 50 Agents',sub:"Fastcom's initial proposal",agents:50,bot:true,cop:false,ph:false},
- C:{name:'Bots Plus 66 Agents, in phases',sub:'18 months · 3 waves',agents:66,bot:true,cop:false,ph:true},
+ C:{name:'Bots Plus 66 Agents, Reached In Phases Over 12 Months',sub:'3 waves · 12 months',agents:66,bot:true,cop:false,ph:true},
  D:{name:'200 Agents Plus Zendesk Copilot',sub:'Keep everyone, add AI help',agents:200,bot:false,cop:true,ph:false}
 };
 var S={opt:'C',agents:66,share:70,succ:96,ph:true};
@@ -220,7 +229,7 @@ function preset(key){var p=OPTS[key];return calc({agents:p.agents,bot:p.bot,cop:
 function cur(){var p=OPTS[S.opt];return calc({agents:S.agents,bot:p.bot,cop:p.cop,ph:S.ph,share:S.share,succ:S.succ})}
 
 var KPIS=[
- ['csat','Customer satisfaction','91% target, never below 84%'],
+ ['csat','Customer satisfaction','91% target; below 84% is not acceptable once bots are live'],
  ['bot','Bot success rate','96% or more'],
  ['cpc','Cost per contact','$3.40 or lower (15% less)'],
  ['load','Agent workload','500 or fewer contacts a month'],
@@ -254,7 +263,7 @@ function render(){
   kp+=kpi('step8',M(r.cost),'','Annual cost','vs '+M(BASECOST)+' today');
   var sv=r.save,gap=TARGET-sv;
   kp+=kpi('step9',M(sv),'','Saving \u00b7 '+Math.round(sv/BASECOST*100)+'%',sv<0?'<span class="bad">Costs more than today</span>':(gap>0?'<span class="bad">'+M(gap)+' short of Fastcom\u2019s $2.3M</span>':'<span class="ok">Meets Fastcom\u2019s $2.3M</span>'),true);
-  kp+=kpi('step3',N(r.jobs),'','Jobs affected',r.jobs===0?'<span class="ok">Everyone keeps their job</span>':(S.ph?'<span class="ok">Agreed exits, all offered an Exit Plan</span>':'<span class="bad">Collective dismissal, legal risk</span>'));
+  kp+=kpi('step3',N(r.jobs),'','Jobs affected',r.jobs===0?'<span class="ok">Everyone keeps their job</span>':(S.ph?'<span class="ok">Initially 150. Exit Plan for all: exit package, extended notice, rehiring</span>':'<span class="bad">Collective dismissal, legal risk</span>'));
   $('kp').innerHTML=kp;
 
   var tot=r.cost,seg=[['Salaries',r.pay,'#131A22'],['Bot-solved contacts',r.fees,'#CD8D2A'],['Zendesk seats'+(r.cop?' + Copilot':''),r.seats+r.cop,'#7A8794']];
@@ -293,8 +302,14 @@ function render(){
   line('Contacts per agent',function(x){return (x.per>CAP+0.5?'<span class="bad">':'<span>')+N(x.per)+(x.per>CAP+0.5?' (+'+Math.round((x.per/CAP-1)*100)+'%)':'')+'</span>'});
   line('Annual cost',function(x){return M(x.cost)});
   line('Saving vs. today',function(x){return (x.save<0?'<span class="bad">':'<span>')+M(x.save)+(x.save>0?' ('+Math.round(x.save/BASECOST*100)+'%)':'')+'</span>'});
-  line('Cost per contact',function(x){return '$'+x.cpc.toFixed(2)});
+  line('Cost per contact (target $3.40)',function(x){return '$'+x.cpc.toFixed(2)+(x.cpc<4-1e-9?' ('+Math.round((1-x.cpc/4)*100)+'% lower)':'')});
   line('Jobs affected',function(x,k){return x.jobs===0?'0':(OPTS[k].ph?N(x.jobs)+' agreed exits':'<span class="bad">'+N(x.jobs)+' (legal risk)</span>')});
+  var ADV={A:'Protects all jobs',B:"Meets Fastcom's $2.3M minimum",C:'Ethical, fair and balanced',D:'Protects all jobs and lifts customer satisfaction'};
+  var WK={A:'Status quo, not competitive, no savings',B:'Overloads staff and lowers morale: +156 contacts (+31%) per agent a month',C:"Savings are $0.33M below Fastcom's target; the fairness gains, though hard to quantify, can offset the gap. The phased rollout is slow and hard to manage.",D:"Costs $0.25M more; Fastcom will not approve it"};
+  var RK={A:'Losing competitiveness',B:'01 Quality Drop, 03 Overload, 04 Jobs & Legal, 05 Data Leak',C:'02 Bot Errors, 05 Data Leak, 06 Lower Savings, 04 Obtain legal advice*',D:'05 Data Leak; rejected by Fastcom for higher cost'};
+  line('Main advantage',function(x,k){return '<span style="font-weight:400">'+ADV[k]+'</span>'});
+  line('Main weakness',function(x,k){return '<span style="font-weight:400">'+WK[k]+'</span>'});
+  line('Main risks (see risk matrix)',function(x,k){return '<span style="font-weight:400">'+RK[k]+'</span>'});
   line('KPIs met',function(x){return x.met+' of 6'+(x.met===6?' <span class="ok">\u2713</span>':'')},'crow');
   $('tbl').innerHTML=t;
 
@@ -331,13 +346,36 @@ function renderWhy(){
   var c=rs.C;
   $('gap').innerHTML='<p style="margin:0 0 10px">Fastcom wants <b>$2.3M</b>. Option C delivers <b>'+M(c.save)+'</b>, a gap of <b class="bad">'+M(TARGET-c.save)+'</b>.</p>'+
    '<p style="margin:0 0 10px">To hit $2.3M you could keep at most <b>'+a+' agents</b>. Each would then handle <b class="bad">'+N(xa.per)+'</b> contacts a month (+'+Math.round((xa.per/CAP-1)*100)+'% over the limit), which puts CSAT at risk.</p>'+
-   '<p style="margin:0"><b>The trade:</b> give up '+M(TARGET-c.save)+' a year to keep service quality, treat 134 people fairly, and lower legal risk.</p>';
+   '<p style="margin:0"><b>The trade:</b> give up '+M(TARGET-c.save)+' a year to keep service quality, offer all 134 affected agents an Exit Plan (exit package, extended notice, rehiring), and lower legal risk.</p>';
 
-  var waves=[['Months 1\u20133','Prepare',200,'Set up Zendesk, announce the plan, train bots'],['Months 3\u20136','Wave 1 \u00b7 40 roles',160,'Launch bots, track CSAT'],['Months 6\u201312','Wave 2 \u00b7 44 roles',116,'Retained agents coach the bots'],['Months 12\u201318','Wave 3 \u00b7 50 roles',66,'Final report, set future KPIs']];
+  var waves=[['Months 1\u20133','Prepare',200,'Set up Zendesk, announce the plan, train bots'],['Months 3\u20136','Wave 1 \u00b7 40 roles',160,'Launch bots, track CSAT'],['Months 6\u20139','Wave 2 \u00b7 44 roles',116,'Retained agents coach the bots'],['Months 9\u201312','Wave 3 \u00b7 50 roles',66,'Final report, set future KPIs']];
   var h='';waves.forEach(function(w,i){var x=calc({agents:w[2],bot:i>0,cop:false,ph:true,share:70,succ:96});
     var show='<b>'+w[2]+' agents</b><span>'+(200-w[2])+' roles changed so far'+(i===3?' \u00b7 saves '+M(x.save)+' a year':'')+'</span>';
     h+='<div><div class="m">'+w[0]+'</div><div style="font-weight:600;margin:2px 0 6px">'+w[1]+'</div>'+show+'<div class="note" style="margin-top:6px">'+w[3]+'</div></div>'});
   $('tl').innerHTML=h;
+  var RISKS=[['01','Service quality drops','Roll out in phases; pause if CSAT falls below 84% once bots are live.','CSAT below 91%','Stakeholder Theory (Freeman, 1984)',2,2],
+   ['02','Bot fails or gives wrong answers','Pilot first; transfer to a human.','Success rate below 96%','Chatbots Support Human Agents (Lin et al., 2024)',1,2],
+   ['03','Agents are overloaded','Cut jobs only after the bot proves itself.','Over 500 contacts per agent','Utilitarian Theory (Mill, 1863)',2,2],
+   ['04','Job losses and legal claims','Offer exit package, extended notice, rehiring and agree terms with employee representatives.','Any affected agent without an offer, or any legal claim','Redeploying Instead of Dismissing (Cole, 2026); Romanian Legal Framework',2,2],
+   ['05','Customer data is misused or leaked','Limit data access; run regular audits.','Any data incident','Ethical AI Concept (European Parliament & Council, 2016, 2024)',0,2],
+   ['06','Savings are lower than expected','Review costs at each phase.','Savings below 15%','Productivity and Cost Efficiency (Gartner, 2022; Rumburg, 2026)',1,1]];
+  var L=['Low','Medium','High'],g='<div style="display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px;font-size:12px;text-align:center"><span></span>';
+  [0,1,2].forEach(function(c){g+='<b class="mu">'+L[c]+'</b>'});
+  [2,1,0].forEach(function(imp){g+='<b class="mu" style="align-self:center">'+L[imp]+'</b>';
+    [0,1,2].forEach(function(lk){var ids=RISKS.filter(function(x){return x[5]===lk&&x[6]===imp}).map(function(x){return x[0]});
+      var bg=(lk+imp)>=4?'#F6DCD7':(lk+imp)>=3?'#F5E7C8':'#DCEFE3';
+      g+='<div style="background:'+bg+';border-radius:8px;min-height:54px;padding:6px;font-weight:700">'+ids.join(' ')+'</div>'})});
+  g+='</div><p class="note" style="margin-top:8px">Columns: likelihood. Rows: impact.</p>';
+  $('rm').innerHTML=g;
+  var rt='<tr><th>Risk</th><th>Response</th><th>Warning sign</th><th>Framework</th></tr>';
+  RISKS.forEach(function(x){rt+='<tr><td><b>'+x[0]+'</b> '+x[1]+'</td><td>'+x[2]+'</td><td>'+x[3]+'</td><td>'+x[4]+'</td></tr>'});
+  $('rtab').innerHTML=rt;
+  var rf=[['The price of Option C',"$1.97M saved a year, against the $2.3M Fastcom requires. The $0.33M gap is accepted in exchange for fairness and service quality."],
+   ['Trade-off',"Option C saves $1.97M a year, $0.33M below Fastcom's $2.3M minimum, in exchange for fairness, service quality and lower legal risk."],
+   ['Uncertainty',"Open questions: whether bots reach the 96% success rate, whether CSAT holds at 84% or above, and whether Fastcom approves the phasing."],
+   ['Unintended effect',"Retained agents may leave early because they see their own roles shrinking, and coaching the bots may overload the 66 who stay."],
+   ['Next iteration',"Test a faster rollout to close the $0.33M gap, add a retention bonus for the 66 who stay, and add a pause-and-fix checkpoint before each wave."]];
+  $('refl').innerHTML=rf.map(function(x){return '<div><div class="lab" style="margin-bottom:4px">'+x[0]+'</div><p style="margin:0;font-size:13.5px">'+x[1]+'</p></div>'}).join('');
 }
 
 /* ---------- events ---------- */
