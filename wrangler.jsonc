@@ -1,8 +1,11 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "simulator",
+  "name": "sim",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public"
-  }
+  },
+  "routes": [
+    { "pattern": "sim.nexxez.com", "custom_domain": true }
+  ]
 }
